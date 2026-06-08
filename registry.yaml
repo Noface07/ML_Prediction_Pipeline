@@ -1,0 +1,141 @@
+models:
+
+  # ── ML models (fetched from Training API) ─────────────────────────────
+  # Fill in training_model_id after running a training job via POST /v1/train
+
+  failure_predictor:
+    training_model_id:    "5116f171-3c96-44fd-8afd-90b550a96e7d"          # <uuid from Training API>
+    loader:               joblib
+    input_type:           single_row
+    executor:             thread
+    load_policy:          always
+    ttl_seconds:          null
+    output_tag:           risk_score
+    output_type:          probability
+    confidence_threshold: 0.6
+
+  risk_scorer:
+    training_model_id:    ""          # <uuid from Training API>
+    loader:               joblib
+    input_type:           single_row
+    executor:             thread
+    load_policy:          always
+    ttl_seconds:          null
+    output_tag:           risk_score
+    output_type:          probability
+    confidence_threshold: 0.6
+
+  rul_estimator:
+    training_model_id:    ""          # <uuid from Training API>
+    loader:               joblib
+    input_type:           single_row
+    executor:             thread
+    load_policy:          always
+    ttl_seconds:          null
+    output_tag:           rul_hours
+    output_type:          continuous
+
+  next_interval:
+    training_model_id:    ""          # <uuid from Training API>
+    loader:               joblib
+    input_type:           single_row
+    executor:             thread
+    load_policy:          always
+    ttl_seconds:          null
+    output_tag:           next_value
+    output_type:          continuous
+
+  kpi_predictor:
+    training_model_id:    ""          # <uuid from Training API>
+    loader:               joblib
+    input_type:           single_row
+    executor:             thread
+    load_policy:          lazy
+    ttl_seconds:          600
+    output_tag:           kpi_value
+    output_type:          continuous
+
+  isolation_forest_mv:
+    training_model_id:    ""          # <uuid from Training API>
+    loader:               joblib
+    input_type:           window
+    executor:             thread
+    load_policy:          lazy
+    ttl_seconds:          1800
+    online_fit:           true
+    online_fit_min_rows:  200
+    min_window:           1
+    output_tag:           anomaly_score
+    output_type:          score
+
+  # ── Statistical methods (built-in, no Training API) ───────────────────
+
+  zscore_univariate:
+    loader:               builtin_statistical
+    input_type:           window
+    executor:             async_coro
+    load_policy:          none
+    min_window:           20
+    preferred_window:     60
+    output_tag:           anomaly_score
+    output_type:          score
+
+  adaptive_threshold:
+    loader:               builtin_statistical
+    input_type:           window
+    executor:             async_coro
+    load_policy:          none
+    min_window:           20
+    preferred_window:     100
+    output_tag:           dynamic_threshold
+    output_type:          value
+
+  early_warning:
+    loader:               builtin_statistical
+    input_type:           window
+    executor:             async_coro
+    load_policy:          none
+    min_window:           20
+    preferred_window:     60
+    sigma_levels:         [1.5, 2.0, 3.0]
+    output_tag:           warning_score
+    output_type:          score
+
+  health_index:
+    loader:               builtin_statistical
+    input_type:           single_row
+    executor:             async_coro
+    load_policy:          none
+    output_tag:           health_score
+    output_type:          value
+
+  data_quality_monitor:
+    loader:               builtin_statistical
+    input_type:           window
+    executor:             async_coro
+    load_policy:          none
+    min_window:           5
+    preferred_window:     20
+    output_tag:           data_quality_score
+    output_type:          score
+
+  drift_detector:
+    loader:               builtin_statistical
+    input_type:           ref_window
+    executor:             process
+    load_policy:          none
+    min_window:           50
+    preferred_window:     200
+    baselines_dir:        baselines/
+    output_tag:           drift_score
+    output_type:          score
+
+  pattern_detector:
+    loader:               builtin_statistical
+    input_type:           window
+    executor:             async_coro
+    load_policy:          none
+    min_window:           10
+    preferred_window:     60
+    output_tag:           pattern_flag
+    output_type:          boolean_score

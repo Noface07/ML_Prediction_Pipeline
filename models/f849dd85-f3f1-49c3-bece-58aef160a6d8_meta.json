@@ -1,0 +1,169 @@
+{
+  "id": "f849dd85-f3f1-49c3-bece-58aef160a6d8",
+  "use_case": "failure_prediction",
+  "model_type": "xgboost_clf",
+  "version": 8,
+  "model_name": "10000_DATA",
+  "artifact_path": "artifacts\\10000_DATA.pkl",
+  "metadata_path": "artifacts\\10000_DATA_meta.json",
+  "dataset_id": "e00cfbea-60f2-4264-b679-3d6a5c05de7c",
+  "feature_schema_id": "91ff427c-91b6-4e1b-a37a-6075634c24e9",
+  "feature_schema_snapshot": {
+    "feature_columns": [
+      "tag_100_raw",
+      "tag_100_roc_1",
+      "tag_100_roll_mean",
+      "tag_100_roll_std",
+      "tag_100_dist_to_max",
+      "tag_100_custom_feature_1",
+      "tag_200_raw",
+      "tag_200_roc_1",
+      "tag_200_roll_mean",
+      "tag_200_roll_std",
+      "factory_temp",
+      "system_avg_pct"
+    ],
+    "target_col": "will_fail"
+  },
+  "hparams_used": {
+    "n_estimators": 300,
+    "max_depth": 6,
+    "learning_rate": 0.03,
+    "subsample": 0.8,
+    "colsample_bytree": 0.8,
+    "min_child_weight": 5,
+    "scale_pos_weight": "auto",
+    "gamma": 0.1,
+    "reg_alpha": 0.0,
+    "reg_lambda": 1.0,
+    "n_jobs": -1,
+    "random_state": 42,
+    "eval_metric": "auc",
+    "early_stopping_rounds": 30
+  },
+  "metrics": {
+    "accuracy": 0.9375,
+    "f1": 0.6376811594202898,
+    "precision": 0.5238095238095238,
+    "recall": 0.8148148148148148,
+    "confusion_matrix": {
+      "TP": 110,
+      "TN": 1765,
+      "FP": 100,
+      "FN": 25
+    },
+    "auc_roc": 0.9711488432131864,
+    "cv_auc_mean": 0.9786826035150431,
+    "cv_auc_std": 0.006676540485209335,
+    "class_distribution": {
+      "test_pos": 135,
+      "test_neg": 1865
+    },
+    "dataset_stats": {
+      "train_samples": 8000,
+      "test_samples": 2000,
+      "target_unique_values": 2
+    },
+    "test_metrics": {
+      "auc_roc": 0.9711488432131864,
+      "f1": 0.6376811594202898,
+      "precision": 0.5238095238095238,
+      "recall": 0.8148148148148148
+    },
+    "calibration_metrics": {
+      "log_loss": 0.140605,
+      "brier_score": 0.045612
+    },
+    "train_metrics": {
+      "auc_roc": 0.999367,
+      "f1": 0.835267
+    },
+    "generalization_metrics": {
+      "overfit_gap_auc": 0.028218,
+      "overfit_gap_f1": 0.197586,
+      "is_underfit": false
+    },
+    "imp": {
+      "ranking": {
+        "local_rank_score": 100.0,
+        "leaderboard_position": 1,
+        "total_competitors": 7,
+        "ranking_available": true,
+        "ranking_reason": null,
+        "ranking_scope": "within_use_case",
+        "ranking_group": "classification"
+      },
+      "deployment_health": {
+        "deployment_health_score": 89.15,
+        "confidence_level": "high",
+        "deployment_readiness": "production_ready",
+        "score_breakdown": {
+          "predictive_power": 33.12,
+          "stability": 24.23,
+          "generalization": 18.87,
+          "calibration": 12.93,
+          "penalties": 0.0
+        }
+      },
+      "model_fit_analysis": {
+        "is_underfit": false,
+        "is_overfit": false,
+        "has_generalization_failure": false
+      },
+      "schema_warnings": [],
+      "validation_checks": {
+        "target_schema_valid": true
+      },
+      "primary": {
+        "metric": "auc_roc",
+        "value": 0.971149,
+        "direction": "higher_is_better"
+      },
+      "secondary": {
+        "metric": "f1",
+        "value": 0.637681,
+        "direction": "higher_is_better"
+      },
+      "tertiary": {
+        "metric": "cv_auc_std",
+        "value": 0.006677,
+        "direction": "lower_is_better"
+      }
+    }
+  },
+  "feature_importance": {
+    "tag_100_dist_to_max": 0.287004,
+    "tag_100_roll_mean": 0.201883,
+    "tag_100_raw": 0.124191,
+    "tag_200_roll_mean": 0.102759,
+    "system_avg_pct": 0.085365,
+    "tag_200_raw": 0.046444,
+    "tag_100_roc_1": 0.036997,
+    "tag_100_roll_std": 0.033115,
+    "tag_200_roll_std": 0.032958,
+    "tag_200_roc_1": 0.028794,
+    "factory_temp": 0.020491
+  },
+  "range_metadata": {
+    "100": {
+      "min": 36.0,
+      "max": 58.0
+    },
+    "200": {
+      "min": 28.459199089839593,
+      "max": 60.0
+    }
+  },
+  "tags_used": [
+    "100",
+    "200"
+  ],
+  "optional_features_used": [
+    "dist_to_max"
+  ],
+  "training_duration_seconds": 9.18,
+  "status": "completed",
+  "error_message": null,
+  "created_at": "2026-05-22T08:31:35.426780",
+  "completed_at": "2026-05-22T08:31:55.813943"
+}
